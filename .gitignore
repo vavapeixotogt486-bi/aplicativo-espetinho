@@ -2,6 +2,7 @@
 /node_modules
 /.pnpm-store/
 /Espetinho peixoto/
+/site-build.tar.gz
 /.pnp
 .pnp.*
 .yarn/*
