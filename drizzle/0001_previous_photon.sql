@@ -1,0 +1,1 @@
+CREATE INDEX `idx_orders_active` ON `orders` (`status`) WHERE "orders"."status" != 'finished';
