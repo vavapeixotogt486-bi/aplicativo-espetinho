@@ -1,0 +1,31 @@
+.theme-btn { width: 45px; min-height: 44px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: #222; font-size: 22px; transition: .2s; }
+.dark-mode { --ink: #f4f1ec; --muted: #aaa49c; --line: #343434; --cream: #0e0e0e; background: #0e0e0e; color: var(--ink); color-scheme: dark; }
+.dark-mode .content { background: #0e0e0e; }
+.dark-mode .theme-btn,
+.dark-mode .back-btn,
+.dark-mode .stats article,
+.dark-mode .table,
+.dark-mode .order-list,
+.dark-mode .order-row,
+.dark-mode .modal,
+.dark-mode .cart { background: #191919; color: #f4f1ec; border-color: #343434; }
+.dark-mode .theme-btn:hover,
+.dark-mode .back-btn:hover { background: #242424; }
+.dark-mode .order-head { background: #141414; color: #8f8a84; }
+.dark-mode .order-row:hover { background: #211b18; }
+.dark-mode .modal input,
+.dark-mode .modal select { background: #111; color: #fff; border-color: #3a3a3a; }
+.dark-mode .cart-item,
+.dark-mode .cart > div:first-child,
+.dark-mode .cart > footer { border-color: #343434; }
+.dark-mode .empty-cart strong,
+.dark-mode .cart-item strong { color: #ddd; }
+.dark-mode .quantity button { background: #262626; color: #fff; border-color: #444; }
+.dark-mode .table-top b,
+.dark-mode .order-row span:last-child b { color: #777; }
+.dark-mode .status.open { background: #193552; color: #7abaff; }
+.dark-mode .status.preparing { background: #4a350a; color: #ffd061; }
+.dark-mode .status.ready { background: #173d27; color: #76dda0; }
+.dark-mode .mini-add { background: #462311; }
+.dark-mode .finish { background: #173d27; color: #76dda0; }
+.dark-mode .modal-backdrop { background: #000c; }

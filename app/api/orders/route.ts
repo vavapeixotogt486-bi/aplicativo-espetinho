@@ -41,8 +41,17 @@ export async function PATCH(request: Request) {
     await env.DB.prepare("UPDATE orders SET status='finished', payment_method=?, closed_at=? WHERE id=?")
       .bind(body.paymentMethod ?? 'dinheiro', new Date().toISOString(), body.id).run();
   } else {
+    const current = await env.DB.prepare('SELECT items FROM orders WHERE id=?').bind(body.id).first<{ items: string }>();
+    const previousItems = current?.items ? JSON.parse(current.items) as Array<{ id: number; quantity: number }> : [];
+    const incomingItems = (body.items ?? []) as Array<{ id: number; quantity: number }>;
+    const mergedItems = [...previousItems];
+    for (const item of incomingItems) {
+      const existing = mergedItems.find((saved) => saved.id === item.id);
+      if (existing) existing.quantity += item.quantity;
+      else mergedItems.push(item);
+    }
     await env.DB.prepare('UPDATE orders SET items=?, total=?, status=? WHERE id=?')
-      .bind(JSON.stringify(body.items ?? []), body.total ?? 0, body.status ?? 'open', body.id).run();
+      .bind(JSON.stringify(mergedItems), body.total ?? 0, body.status ?? 'open', body.id).run();
   }
   return NextResponse.json({ ok: true });
 }
